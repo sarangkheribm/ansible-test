@@ -1,0 +1,25 @@
+ubuntu@LAPTOP-L4MRR7I3:~/ansible$ ansible-playbook print_app_pools.yml --connection=local --inventory 127.0.0.1 --extra-vars "app_pools='DefaultAppPool,MyAppPool,AnotherAppPool'"
+[WARNING]: Unable to parse /home/ubuntu/ansible/127.0.0.1 as an inventory source
+[WARNING]: No inventory was parsed, only implicit localhost is available
+[WARNING]: provided hosts list is empty, only localhost is available. Note that the implicit localhost does not match 'all'
+
+PLAY [Print IIS Application Pools] **************************************************************************************************
+
+TASK [Convert comma-separated string to list] ***************************************************************************************
+ok: [localhost]
+
+TASK [Display App Pool Names] *******************************************************************************************************
+ok: [localhost] => (item=DefaultAppPool) => {
+    "msg": "App Pool: DefaultAppPool"
+}
+ok: [localhost] => (item=MyAppPool) => {
+    "msg": "App Pool: MyAppPool"
+}
+ok: [localhost] => (item=AnotherAppPool) => {
+    "msg": "App Pool: AnotherAppPool"
+}
+
+PLAY RECAP **************************************************************************************************************************
+localhost                  : ok=2    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
+
+ubuntu@LAPTOP-L4MRR7I3:~/ansible$
