@@ -1,0 +1,16 @@
+---
+- name: Print IIS Application Pools
+  hosts: localhost
+  gather_facts: no
+  vars:
+    app_pools: "DefaultAppPool,MyAppPool,AnotherAppPool"  # Comma-separated input
+
+  tasks:
+    - name: Convert comma-separated string to list
+      set_fact:
+        app_pool_list: "{{ app_pools.split(',') | map('trim') | list }}"
+
+    - name: Display App Pool Names
+      debug:
+        msg: "App Pool: {{ item }}"
+      loop: "{{ app_pool_list }}"
